@@ -1,18 +1,47 @@
+:root {
+  color-scheme: light dark;
+  --bg-page: #ffffff;
+  --text-main: #1a1a1a;
+  --text-heading: #111111;
+  --link-color: #0044cc;
+  --link-hover: #002a80;
+  --focus-color: #0044cc;
+  --border-subtle: #cccccc;
+  --border-table: #595959;
+  --thead-bg: #f0f2f5;
+}
+
 @media (min-width: 40em) {
-  /* TODO */
+  body {
+    max-width: 45rem;
+    padding: 2rem 1.5rem;
+  }
 }
 
 @media (min-width: 60em) {
-  /* TODO */
+  body {
+    max-width: 60rem;
+  }
 }
 
 @media (min-width: 80em) {
-  /* TODO */
+  body {
+    max-width: 72rem;
+  }
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    /* TODO */
+    color-scheme: dark;
+    --bg-page: #121212;
+    --text-main: #e6e6e6;
+    --text-heading: #ffffff;
+    --link-color: #7aa2ff;
+    --link-hover: #a8c2ff;
+    --focus-color: #7aa2ff;
+    --border-subtle: #444444;
+    --border-table: #8c8c8c;
+    --thead-bg: #1f242d;
   }
 }
 
@@ -32,6 +61,15 @@
   /* TODO */
 }
 
+nav ul {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0;
+  margin: 1rem 0;
+  list-style: none;
+}
+
 table {
   width: 100%;
   max-width: 600px;
@@ -48,17 +86,17 @@ caption {
 }
 
 th, td {
-  border: 1px solid #cccccc; 
-  padding: 0.75rem;          
+  border: 1px solid var(--border-subtle);
+  padding: 0.75rem;
   text-align: left;
 }
 
 thead {
-  background-color: #f4f4f4; 
+  background-color: var(--thead-bg);
 }
 
-:focus-visible{
-  outline: 0.125rem solid #0044cc;
+:focus-visible {
+  outline: 0.125rem solid var(--focus-color);
   outline-offset: 0.125rem;
 }
 
@@ -67,7 +105,7 @@ thead {
 }
 
 html {
-  font-size: 100%; 
+  font-size: 100%;
 }
 
 body {
@@ -77,10 +115,9 @@ body {
   font-family: system-ui, -apple-system, sans-serif;
   font-size: 1rem;
   line-height: 1.6;
-  color: #1a1a1a;          
-  background-color: #ffffff;
+  color: var(--text-main);
+  background-color: var(--bg-page);
 }
-
 
 img {
   max-width: 100%;
@@ -89,23 +126,22 @@ img {
   border-radius: 0.5rem;
 }
 
-
 h1, h2, h3 {
   line-height: 1.25;
   margin-top: 2rem;
   margin-bottom: 0.75rem;
-  color: #111111;
+  color: var(--text-heading);
 }
 
 a {
-  color: #0044cc;
+  color: var(--link-color);
   text-decoration: underline;
   text-underline-offset: 0.2rem;
 }
 
 a:hover, a:focus {
-  color: #002a80;
-  outline: 0.125rem solid #0044cc;
+  color: var(--link-hover);
+  outline: 0.125rem solid var(--focus-color);
   outline-offset: 0.125rem;
 }
 
@@ -125,14 +161,12 @@ caption {
 }
 
 th, td {
-  border: 0.0625rem solid #595959;
+  border: 0.0625rem solid var(--border-table);
   padding: 0.75rem;
   text-align: left;
   overflow-wrap: break-word;
 }
 
 thead {
-  background-color: #f0f2f5;
+  background-color: var(--thead-bg);
 }
-
-
