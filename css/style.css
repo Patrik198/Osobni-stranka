@@ -1,20 +1,31 @@
 :root {
   color-scheme: light dark;
-  --bg-page: #ffffff;
-  --text-main: #1a1a1a;
-  --text-heading: #111111;
-  --link-color: #0044cc;
-  --link-hover: #002a80;
-  --focus-color: #0044cc;
-  --border-subtle: #cccccc;
-  --border-table: #595959;
-  --thead-bg: #f0f2f5;
+  --plocha-pozadi: #fcfcfd;
+  --plocha-text: #181a1f;
+  --nadpis-text: #0f1115;
+  --odkaz-text: #0b4fd6;
+  --odkaz-aktivni: #062f82;
+  --okraj-jemny: #c7cdd6;
+  --okraj-tabulky: #525866;
+  --hlavicka-pozadi: #eef1f5;
+  --karta-pozadi: rgba(255, 255, 255, 0.82);
+  --karta-rozmazani: blur(6px);
+  --karta-stin: 0 0.2rem 0.6rem rgba(15, 17, 21, 0.07);
+  --doba-pohybu: 0.2s;
+  --sirka-ramu: 0.0625rem;
+  --tloustka-podtrzeni: 0.09375rem;
 }
 
 @media (min-width: 40em) {
   body {
     max-width: 45rem;
     padding: 2rem 1.5rem;
+  }
+
+  nav ul {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 1rem;
   }
 }
 
@@ -33,32 +44,163 @@
 @media (prefers-color-scheme: dark) {
   :root {
     color-scheme: dark;
-    --bg-page: #121212;
-    --text-main: #e6e6e6;
-    --text-heading: #ffffff;
-    --link-color: #7aa2ff;
-    --link-hover: #a8c2ff;
-    --focus-color: #7aa2ff;
-    --border-subtle: #444444;
-    --border-table: #8c8c8c;
-    --thead-bg: #1f242d;
+    --plocha-pozadi: #14171c;
+    --plocha-text: #eef1f6;
+    --nadpis-text: #ffffff;
+    --odkaz-text: #8ab4f8;
+    --odkaz-aktivni: #bbd4fc;
+    --okraj-jemny: #3a414d;
+    --okraj-tabulky: #8b94a5;
+    --hlavicka-pozadi: #1e232b;
+    --karta-pozadi: rgba(28, 33, 41, 0.86);
+    --karta-stin: 0 0.25rem 0.7rem rgba(0, 0, 0, 0.4);
   }
 }
 
 @media (prefers-contrast: more) {
-  /* TODO */
+  :root {
+    --plocha-pozadi: #ffffff;
+    --plocha-text: #000000;
+    --nadpis-text: #000000;
+    --odkaz-text: #001f7a;
+    --odkaz-aktivni: #000000;
+    --okraj-jemny: #000000;
+    --okraj-tabulky: #000000;
+    --hlavicka-pozadi: #ffffff;
+    --karta-pozadi: #ffffff;
+    --sirka-ramu: 0.125rem;
+    --tloustka-podtrzeni: 0.125rem;
+  }
+
+  body,
+  header,
+  nav,
+  main,
+  section,
+  article,
+  footer,
+  table,
+  thead,
+  tbody,
+  tr,
+  th,
+  td,
+  a {
+    background-image: none;
+  }
+
+  a {
+    text-decoration: underline;
+    text-decoration-thickness: var(--tloustka-podtrzeni);
+    text-underline-offset: 0.25rem;
+  }
+
+  th,
+  td {
+    border-width: var(--sirka-ramu);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  /* TODO */
+  :root {
+    --doba-pohybu: 0.01ms;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
 @media (prefers-reduced-transparency: reduce) {
-  /* TODO */
+  :root {
+    --karta-pozadi: #eef2f6;
+    --karta-rozmazani: none;
+  }
+
+  .card,
+  header,
+  nav {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background-color: var(--karta-pozadi);
+  }
 }
 
 @media (forced-colors: active) {
-  /* TODO */
+  :root {
+    --plocha-pozadi: Canvas;
+    --plocha-text: CanvasText;
+    --nadpis-text: CanvasText;
+    --odkaz-text: LinkText;
+    --odkaz-aktivni: LinkText;
+    --okraj-jemny: CanvasText;
+    --okraj-tabulky: CanvasText;
+    --hlavicka-pozadi: Canvas;
+    --karta-pozadi: Canvas;
+    --karta-rozmazani: none;
+    --karta-stin: none;
+  }
+
+  .card,
+  button,
+  a,
+  th,
+  td {
+    border: 0.125rem solid CanvasText;
+    box-shadow: none;
+  }
+
+  :focus-visible,
+  a:hover,
+  a:focus,
+  button:focus-visible {
+    outline: 0.1875rem solid Highlight;
+    outline-offset: 0.125rem;
+    box-shadow: none;
+  }
+}
+
+@media (prefers-color-scheme: dark) and (prefers-contrast: more) {
+  :root {
+    color-scheme: dark;
+    --plocha-pozadi: #000000;
+    --plocha-text: #ffffff;
+    --nadpis-text: #ffffff;
+    --odkaz-text: #80d8ff;
+    --odkaz-aktivni: #ffffff;
+    --okraj-jemny: #ffffff;
+    --okraj-tabulky: #ffffff;
+    --hlavicka-pozadi: #000000;
+    --karta-pozadi: #000000;
+    --sirka-ramu: 0.125rem;
+    --tloustka-podtrzeni: 0.125rem;
+  }
+
+  body,
+  header,
+  nav,
+  main,
+  section,
+  article,
+  footer,
+  table,
+  thead,
+  tbody,
+  tr,
+  th,
+  td,
+  a {
+    background-image: none;
+  }
 }
 
 nav ul {
@@ -86,17 +228,17 @@ caption {
 }
 
 th, td {
-  border: 1px solid var(--border-subtle);
+  border: 1px solid var(--okraj-jemny);
   padding: 0.75rem;
   text-align: left;
 }
 
 thead {
-  background-color: var(--thead-bg);
+  background-color: var(--hlavicka-pozadi);
 }
 
-:focus-visible {
-  outline: 0.125rem solid var(--focus-color);
+:focus-visible{
+  outline: 0.125rem solid var(--odkaz-text);
   outline-offset: 0.125rem;
 }
 
@@ -106,6 +248,7 @@ thead {
 
 html {
   font-size: 100%;
+  scroll-behavior: smooth;
 }
 
 body {
@@ -115,8 +258,9 @@ body {
   font-family: system-ui, -apple-system, sans-serif;
   font-size: 1rem;
   line-height: 1.6;
-  color: var(--text-main);
-  background-color: var(--bg-page);
+  color: var(--plocha-text);
+  background-color: var(--plocha-pozadi);
+  overflow-x: clip;
 }
 
 img {
@@ -130,18 +274,19 @@ h1, h2, h3 {
   line-height: 1.25;
   margin-top: 2rem;
   margin-bottom: 0.75rem;
-  color: var(--text-heading);
+  color: var(--nadpis-text);
 }
 
 a {
-  color: var(--link-color);
+  color: var(--odkaz-text);
   text-decoration: underline;
   text-underline-offset: 0.2rem;
+  transition: color var(--doba-pohybu) ease;
 }
 
 a:hover, a:focus {
-  color: var(--link-hover);
-  outline: 0.125rem solid var(--focus-color);
+  color: var(--odkaz-aktivni);
+  outline: 0.125rem solid var(--odkaz-text);
   outline-offset: 0.125rem;
 }
 
@@ -161,12 +306,12 @@ caption {
 }
 
 th, td {
-  border: 0.0625rem solid var(--border-table);
+  border: 0.0625rem solid var(--okraj-tabulky);
   padding: 0.75rem;
   text-align: left;
   overflow-wrap: break-word;
 }
 
 thead {
-  background-color: var(--thead-bg);
+  background-color: var(--hlavicka-pozadi);
 }
