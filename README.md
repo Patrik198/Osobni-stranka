@@ -1,3 +1,9 @@
+# Osobní stránka
+
+Osobní webová prezentace s podporou responzivního rozvržení a přístupnosti pomocí CSS media queries.
+
+Živá verze na GitHub Pages: https://patrik198.github.io/Osobni-stranka/
+
 ## Media rules
 
 | Pravidlo | Co se mění a proč |
